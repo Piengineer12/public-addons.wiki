@@ -1,0 +1,1 @@
+This wiki currently only contains information about CCVCCM, but documentation for other addons may be considered (perhaps for Revenge of the gBalloons too?)
