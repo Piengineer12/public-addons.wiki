@@ -2,6 +2,8 @@
 
 CCVCCM adds a window that can be invoked with the `ccvccm_open` ConCommand. Users are able to add tabs, categories, text and ConVar controls of nearly every type within user-created root tabs inside the window, as well as save and load the layouts of their user-created root tabs. This lessens the need to trawl through the spawnmenu's menus just to change the value of a single option.
 
+This wiki is based on information from https://github.com/Piengineer12/public-addons/blob/ccvccm/ccvccm/media/ccvccm_notes.md
+
 # Why not the spawnmenu?
 The spawnmenu's [DForm](https://wiki.facepunch.com/gmod/DForm), while normally relegated for showing these variables to the user, is only available in Sandbox and can't appropriately handle list-type inputs by itself. A list of blacklisted classes for example can easily exceed hundreds of items, which would be horrible if a simple [TextEntry](https://wiki.facepunch.com/gmod/DForm:TextEntry) is used. However, implementing a window or panel just to allow easy input of such a list can take dozens of hours away from development time, not to mention that ConVars have a rather low character limit for string variables.
 
