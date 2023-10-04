@@ -12,7 +12,7 @@ This wiki is based on information from https://github.com/Piengineer12/public-ad
 The spawnmenu's [DForm](https://wiki.facepunch.com/gmod/DForm), while normally relegated for showing these variables to the user, is only available in Sandbox and can't appropriately handle list-type inputs by itself. A list of blacklisted classes for example can easily exceed hundreds of items, which would be horrible if a simple [TextEntry](https://wiki.facepunch.com/gmod/DForm:TextEntry) is used. However, implementing a window or panel just to allow easy input of such a list can take dozens of hours away from development time, not to mention that ConVars have a rather low character limit for string variables.
 
 # The `CCVCCM` class
-This Lua table is instantiated during Lua initialization. It will not exist until `autorun/ccvccm_load.lua` is called. If you want to call any CCVCCM functions, consider doing that inside of the specially made `CCVCCMRun` hook - any functions attached to the hook will run right after CCVCCM fully initializes.
+This Lua table is instantiated during Lua initialization. It will not exist until `autorun/ccvccm_load.lua` is called. If you want to call any CCVCCM functions, consider doing that inside of the specially made [[CCVCCMRun|CCVCCM#ccvccmrun]] hook - any functions attached to the hook will run right after CCVCCM fully initializes.
 
 # Hooks
 ## CCVCCMRun
@@ -32,7 +32,7 @@ end)
 # API Methods
 
 ## API Setup Methods
-*Please avoid calling CCVCCM methods in this category outside of the CCVCCMRun hook, unless you know what you are doing.*
+*Please avoid calling CCVCCM methods in this category outside of the [[CCVCCMRun|CCVCCM#ccvccmrun]] hook, unless you know what you are doing.*
 
 ### CCVCCM:SetAddon
 `CCVCCM:SetAddon(string internalName, string displayName = internalName, string icon = nil)`
