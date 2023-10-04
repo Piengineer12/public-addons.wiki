@@ -47,3 +47,43 @@ It is safe to call this function multiple times with the same internal name - CC
 After calling this method, all variables / commands inserted after this will be part of a category. The internal names of variables / commands will be prefixed with `internalName_`, after the addon prefix.
 
 You can nest categories within categories - this will cause those variables / commands to be prefixed with `addonname_`, then `categoryname_`, then `subcategoryname_` and so on.
+
+### CCVCCM:PopCategory
+`CCVCCM:PopCategory(number pops = 1)`
+
+All variables / commands inserted after this method will not be part of the previous category. `pops` indicates the number of categories to pop.
+
+A negative number will cause all previous categories to be popped. Otherwise, if there are less categories pushed than `pops`, this method raises an error.
+
+### CCVCCM:NextCategory
+`CCVCCM:NextCategory(string internalName, string displayName = internalName, bool useTabs, string icon = nil)`
+
+This method is equivalent to calling `CCVCCM:PopCategory()` then `CCVCCM:PushCategory(...)`, but `CCVCCM:PopCategory()` will not be called if not currently in a category.
+
+### CCVCCM:AddConVar
+`CCVCCMPointer CCVCCM:AddConVar(string internalName, table options)`
+
+Adds a ConVar control panel to CCVCCM.
+
+`options` defines the properties of the control panel and the generated ConVar (if any) - see [[Structs - CCVCCMConVarOptions|CCVCCM#ccvccmconvaroptions]].
+
+### CCVCCM:AddConCommand
+`CCVCCMPointer CCVCCM:AddConCommand(string internalName, table options)`
+
+Adds a ConCommand control panel to CCVCCM.
+
+`options` defines the properties of the control panel and the generated ConCommand (if any) - see [[Structs - CCVCCMConCommandOptions|CCVCCM#ccvccmconcommandoptions]].
+
+### CCVCCM:AddAddonVar
+`CCVCCMPointer CCVCCM:AddAddonVar(string internalName, table options)`
+
+Adds a AddonVar control panel to CCVCCM and creates an AddonVar.
+
+`options` defines the properties of the control panel and the generated AddonVar - see [[Structs - CCVCCMAddonVarOptions|CCVCCM#ccvccmaddonvaroptions]].
+
+### CCVCCM:AddAddonCommand
+`CCVCCMPointer CCVCCM:AddAddonCommand(string internalName, table options)`
+
+Adds a AddonCommand control panel to CCVCCM and creates an AddonCommand.
+
+`options` defines the properties of the control panel and the generated AddonCommand - see [[Structs - CCVCCMAddonCommandOptions|CCVCCM#ccvccmaddoncommandoptions]].
