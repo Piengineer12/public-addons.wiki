@@ -183,7 +183,7 @@ This must be one of "bool", "keybind", "int", "float" or "string".
 If specified, CCVCCM will show a list of choices for this ConVar. The table must contain only tables containing exactly two elements - the string display name of the choice, and the actual value of the choice. Example: `{{"Display Name 1", 1}, {"Display Name 2", 2}}`
 
 ### `sep: string = nil`
-If specified, methods such as `CCVCCM:SetVarValue` and `CCVCCM:GetVarValue` will require and return a table instead, respectively. `sep` will be used to determine how to split the ConVar's values into a table. This only has an effect for `type = "int"`, `type = "float"` or `type = "string"`.
+If specified, CCVCCM will show a list input window for this ConVar. `sep` will be used for concatenating the individual strings into one long string. Methods such as `CCVCCM:SetVarValue` and `CCVCCM:GetVarValue` will also require and return a table instead, respectively. This only has an effect for `type = "int"`, `type = "float"` or `type = "string"`.
 
 ### `min: number`
 This specifies the minimum value of the ConVar. **Required if `type = "int"` or `type = "float"`.**
@@ -228,5 +228,59 @@ If true, the generated ConVar is marked with [FCVAR_NOTIFY](https://wiki.facepun
 - nosave: Prevents the [FCVAR_ARCHIVE](https://wiki.facepunch.com/gmod/Enums/FCVAR#FCVAR_ARCHIVE) and [FCVAR_ARCHIVE_XBOX](https://wiki.facepunch.com/gmod/Enums/FCVAR#FCVAR_ARCHIVE_XBOX) flags from being added.
 - sp: Adds the [FCVAR_SPONLY](https://wiki.facepunch.com/gmod/Enums/FCVAR#FCVAR_SPONLY) flag.
 - control: Adds the [FCVAR_NEVER_AS_STRING](https://wiki.facepunch.com/gmod/Enums/FCVAR#FCVAR_NEVER_AS_STRING) flag.
+- demo: Adds the [FCVAR_DEMO](https://wiki.facepunch.com/gmod/Enums/FCVAR#FCVAR_DEMO) flag.
+- nodemo: Adds the [FCVAR_DONTRECORD](https://wiki.facepunch.com/gmod/Enums/FCVAR#FCVAR_DONTRECORD) flag.
+
+
+## CCVCCMConCommandOptions
+This is a Lua table passed to `CCVCCM:AddConCommand` describing the options of a ConCommand.
+
+### `realm: string = "server"`
+Determines the realm of the added ConCommand. One of "client", "shared" or "server". "shared" causes the ConCommand to be implemented both on the server and on the client.
+
+*Note that even if `realm = "server"`, you must call this method on the client too, or else it will not show up in CCVCCM's window!*
+
+### `name: string = fullName`
+Sets the display name of the ConCommand in CCVCCM's window. By default the full internal name of the ConCommand is displayed.
+
+### `help: string = nil`
+Sets the help text of the ConCommand. This is done by adding a text panel with the help text just below the ConCommand control panel.
+
+### `type: string = "string"`
+This determines what type of arguments you can pass into the ConCommand control panel. One of "none", "bool", "keybind", "int", "float" or "string". *The "none" type is only valid for commands.*
+
+### `choices: table = nil`
+If specified, CCVCCM will show a list of choices for this ConCommand. The table must contain only tables containing exactly two elements - the string display name of the choice, and the actual value of the choice. Example: `{{"Display Name 1", 1}, {"Display Name 2", 2}}`
+
+### `sep: string = nil`
+If specified, CCVCCM will show a list input window for this ConCommand. `sep` will be used for concatenating the individual strings into one long string. `CCVCCM:RunCommand` will also require a table argument instead. This only has an effect for `type = "int"`, `type = "float"` or `type = "string"`.
+
+### `min: number`
+This specifies the minimum value of the ConCommand. **Required if `type = "int"` or `type = "float"`.**
+
+### `max: number`
+This specifies the maximum value of the ConCommand. **Required if `type = "int"` or `type = "float"`.**
+
+### `interval: number = 0.01`
+If `type = "int"` or `type = "float"`, this specifies the distance between ConCommand values.
+
+### `logarithmic: bool = false`
+If true, the added number slider will behave logarithmically between the `min` and `max` values. This is only applied when `type = "int"` or `type = "float"`, and both `min` and `max` are above 0.
+
+### `fullName: string = fullName`
+Providing this will override the full name of the ConCommand. This will not affect the `CCVCCM:RevertByAddonAndCategory` method.
+
+### `generate: bool = false`
+If true, a ConCommand will also be generated based on the options specified in this table.
+
+### `hide: string = ""`
+*This is an advanced field.* If provided, this should be a list of space separated values. Valid values are:
+- console: Adds the [FCVAR_UNREGISTERED](https://wiki.facepunch.com/gmod/Enums/FCVAR#FCVAR_UNREGISTERED) flag.
+- log: Adds the [FCVAR_UNLOGGED](https://wiki.facepunch.com/gmod/Enums/FCVAR#FCVAR_UNLOGGED) flag.
+
+### `flags: string = ""`
+*This is an advanced field.* If provided, this should be a list of space separated values. Valid values are:
+- cheat: Adds the [FCVAR_CHEAT](https://wiki.facepunch.com/gmod/Enums/FCVAR#FCVAR_CHEAT) flag.
+- sp: Adds the [FCVAR_SPONLY](https://wiki.facepunch.com/gmod/Enums/FCVAR#FCVAR_SPONLY) flag.
 - demo: Adds the [FCVAR_DEMO](https://wiki.facepunch.com/gmod/Enums/FCVAR#FCVAR_DEMO) flag.
 - nodemo: Adds the [FCVAR_DONTRECORD](https://wiki.facepunch.com/gmod/Enums/FCVAR#FCVAR_DONTRECORD) flag.
