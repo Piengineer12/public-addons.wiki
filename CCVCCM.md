@@ -156,4 +156,77 @@ Reverts the value of the bound variable.
 ## CCVCCMPointer:Run
 `CCVCCMPointer:Run(any value, Player ply = NULL)`
 
-Runs either a ConCommand or AddonCommand, as if `ply` invoked it. The required type of the value is dictated by the `type` field for [[Structs - CCVCCMConVarOptions|CCVCCM#ccvccmconvaroptions]] or the `typeInfo` field for [[Structs - CCVCCMAddonVarOptions|CCVCCM#ccvccmaddonvaroptions]].
+Runs the bound command as if `ply` invoked it. The required type of the value is dictated by the `type` field for [[Structs - CCVCCMConVarOptions|CCVCCM#ccvccmconvaroptions]] or the `typeInfo` field for [[Structs - CCVCCMAddonVarOptions|CCVCCM#ccvccmaddonvaroptions]].
+
+# Structs
+## CCVCCMConVarOptions
+This is a Lua table passed to `CCVCCM:AddConVar` describing the options of a ConVar.
+
+### `realm: string = "server"`
+Determines the realm of the added ConVar. One of "client", "shared" or "server". "shared" marks the ConVar with [FCVAR_REPLICATED](https://wiki.facepunch.com/gmod/Enums/FCVAR#FCVAR_REPLICATED).
+
+*Note that even if `realm = "server"`, you must call this method on the client too, or else it will not show up in CCVCCM's window!*
+
+### `default: any`
+Sets the default value of the ConVar. **Required.**
+
+### `name: string = fullName`
+Sets the display name of the ConVar in CCVCCM's window. By default the full internal name of the ConVar is displayed.
+
+### `help: string = nil`
+Sets the help text of the ConVar. This is done by adding a text panel with the help text just below the ConVar control panel.
+
+### `type: string = "string"`
+This must be one of "bool", "keybind", "int", "float" or "string".
+
+### `choices: table = nil`
+If specified, CCVCCM will show a list of choices for this ConVar. The table must contain only tables containing exactly two elements - the string display name of the choice, and the actual value of the choice. Example: `{{"Display Name 1", 1}, {"Display Name 2", 2}}`
+
+### `sep: string = nil`
+If specified, methods such as `CCVCCM:SetVarValue` and `CCVCCM:GetVarValue` will require and return a table instead, respectively. `sep` will be used to determine how to split the ConVar's values into a table. This only has an effect for `type = "int"`, `type = "float"` or `type = "string"`.
+
+### `min: number`
+This specifies the minimum value of the ConVar. **Required if `type = "int"` or `type = "float"`.**
+
+### `max: number`
+This specifies the maximum value of the ConVar. **Required if `type = "int"` or `type = "float"`.**
+
+### `interval: number = 0.01`
+If `type = "int"` or `type = "float"`, this specifies the distance between ConVar values.
+
+### `logarithmic: bool = false`
+If true, the added number slider will behave logarithmically between the `min` and `max` values. This is only applied when `type = "int"` or `type = "float"`, and both `min` and `max` are above 0.
+
+### `clamp: bool = false`
+Normally `min` and `max` are only enforced in the CCVCCM window. If `type = "int"` or `type = "float"` and this is true, the ConVar's values will be forcibly clamped between `min` and `max`.
+
+### `manual: bool = false`
+If true, a button will appear at the bottom of the ConVar control panel to actually apply the changes. Otherwise, changes are applied automatically.
+
+### `fullName: string = fullName`
+Providing this will override the full name of the ConVar. This will not affect the `CCVCCM:RevertByAddonAndCategory` method.
+
+### `generate: bool = false`
+If true, a ConVar will also be generated based on the options specified in this table.
+
+### `userInfo: bool = false`
+If `realm = "client"` and this is true, the generated ConVar is marked with [FCVAR_USERINFO](https://wiki.facepunch.com/gmod/Enums/FCVAR#FCVAR_USERINFO).
+
+### `notify: bool = false`
+If true, the generated ConVar is marked with [FCVAR_NOTIFY](https://wiki.facepunch.com/gmod/Enums/FCVAR#FCVAR_NOTIFY).
+
+### `hide: string = ""`
+*This is an advanced field.* If provided, this should be a list of space separated values. Valid values are:
+- client: Adds the [FCVAR_PROTECTED](https://wiki.facepunch.com/gmod/Enums/FCVAR#FCVAR_PROTECTED) flag.
+- server: Adds the [FCVAR_SERVER_CANNOT_QUERY](https://wiki.facepunch.com/gmod/Enums/FCVAR#FCVAR_SERVER_CANNOT_QUERY) flag.
+- console: Adds the [FCVAR_UNREGISTERED](https://wiki.facepunch.com/gmod/Enums/FCVAR#FCVAR_UNREGISTERED) flag.
+- log: Adds the [FCVAR_UNLOGGED](https://wiki.facepunch.com/gmod/Enums/FCVAR#FCVAR_UNLOGGED) flag.
+
+### `flags: string = ""`
+*This is an advanced field.* If provided, this should be a list of space separated values. Valid values are:
+- cheat: Adds the [FCVAR_CHEAT](https://wiki.facepunch.com/gmod/Enums/FCVAR#FCVAR_CHEAT) flag.
+- nosave: Prevents the [FCVAR_ARCHIVE](https://wiki.facepunch.com/gmod/Enums/FCVAR#FCVAR_ARCHIVE) and [FCVAR_ARCHIVE_XBOX](https://wiki.facepunch.com/gmod/Enums/FCVAR#FCVAR_ARCHIVE_XBOX) flags from being added.
+- sp: Adds the [FCVAR_SPONLY](https://wiki.facepunch.com/gmod/Enums/FCVAR#FCVAR_SPONLY) flag.
+- control: Adds the [FCVAR_NEVER_AS_STRING](https://wiki.facepunch.com/gmod/Enums/FCVAR#FCVAR_NEVER_AS_STRING) flag.
+- demo: Adds the [FCVAR_DEMO](https://wiki.facepunch.com/gmod/Enums/FCVAR#FCVAR_DEMO) flag.
+- nodemo: Adds the [FCVAR_DONTRECORD](https://wiki.facepunch.com/gmod/Enums/FCVAR#FCVAR_DONTRECORD) flag.
