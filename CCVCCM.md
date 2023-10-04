@@ -13,3 +13,37 @@ The spawnmenu's [DForm](https://wiki.facepunch.com/gmod/DForm), while normally r
 
 # The `CCVCCM` class
 This Lua table is instantiated during Lua initialization. It will not exist until `autorun/ccvccm_load.lua` is called. If you want to call any CCVCCM functions, consider doing that inside of the specially made `CCVCCMRun` hook - any functions attached to the hook will run right after CCVCCM fully initializes.
+
+# Hooks
+## CCVCCMRun
+`GM:CCVCCMRun()`
+
+This hook is run during Initialize and whenever CCVCCM is reloaded; it may be called multiple times. All CCVCCM methods that set up categories, variables or commands should be run in this hook.
+
+Example:
+```lua
+hook.Add("CCVCCMRun", "uniqueIdentifier", function()
+  CCVCCM:SetAddon("my_addon", "My Custom Addon")
+  CCVCCM:PushCategory("sv", "Server", true)
+  -- other setup methods...
+end)
+```
+
+# API Methods
+
+## API Setup Methods
+*Please avoid calling CCVCCM methods in this category outside of the CCVCCMRun hook, unless you know what you are doing.*
+
+### CCVCCM:SetAddon
+`CCVCCM:SetAddon(string internalName, string displayName = internalName, string icon = nil)`
+
+`internalName_` will be used as the prefix for all variables / commands that will be added by this addon. Any categories that haven't been popped before this function is called will be popped beforehand.
+
+It is safe to call this function multiple times with the same internal name - CCVCCM will simply reopen the same addon table for appending more variables / commands. The second and third arguments should only be provided on one of those calls - providing them again will overwrite existing values.
+
+### CCVCCM:PushCategory
+`CCVCCM:PushCategory(string internalName, string displayName = internalName, bool useTabs, string icon = nil)`
+
+After calling this method, all variables / commands inserted after this will be part of a category. The internal names of variables / commands will be prefixed with `internalName_`, after the addon prefix.
+
+You can nest categories within categories - this will cause those variables / commands to be prefixed with `addonname_`, then `categoryname_`, then `subcategoryname_` and so on.
