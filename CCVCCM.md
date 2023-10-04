@@ -58,7 +58,7 @@ A negative number will cause all previous categories to be popped. Otherwise, if
 ### CCVCCM:NextCategory
 `CCVCCM:NextCategory(string internalName, string displayName = internalName, bool useTabs, string icon = nil)`
 
-This method is equivalent to calling `CCVCCM:PopCategory()` then `CCVCCM:PushCategory(...)`, but `CCVCCM:PopCategory()` will not be called if not currently in a category.
+This method is equivalent to calling `CCVCCM:PopCategory()` then `CCVCCM:PushCategory(...)`, except that the former will not be called if not currently in a category.
 
 ### CCVCCM:AddConVar
 `CCVCCMPointer CCVCCM:AddConVar(string internalName, table options)`
