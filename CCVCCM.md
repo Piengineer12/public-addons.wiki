@@ -11,9 +11,6 @@ This wiki is based on information from https://github.com/Piengineer12/public-ad
 # Why not the spawnmenu?
 The spawnmenu's [DForm](https://wiki.facepunch.com/gmod/DForm), while normally relegated for showing these variables to the user, is only available in Sandbox and can't appropriately handle list-type inputs by itself. A list of blacklisted classes for example can easily exceed hundreds of items, which would be horrible if a simple [TextEntry](https://wiki.facepunch.com/gmod/DForm:TextEntry) is used. However, implementing a window or panel just to allow easy input of such a list can take dozens of hours away from development time, not to mention that ConVars have a rather low character limit for string variables.
 
-# The `CCVCCM` class
-This Lua table is instantiated during Lua initialization. It will not exist until `autorun/ccvccm_load.lua` is called. If you want to call any CCVCCM functions, consider doing that inside of the specially made [[CCVCCMRun|CCVCCM#ccvccmrun]] hook - any functions attached to the hook will run right after CCVCCM fully initializes.
-
 # Hooks
 ## CCVCCMRun
 `GM:CCVCCMRun()`
@@ -38,9 +35,12 @@ hook.Add 'CCVCCMRun', 'uniqueIdentifier', ->
   -- other setup methods...
 ```
 
-# API Methods
+# The `CCVCCM` Class
+This Lua table is instantiated during Lua initialization. It will not exist until `autorun/ccvccm_load.lua` is called. If you want to call any CCVCCM functions, consider doing that inside of the specially made [[CCVCCMRun|CCVCCM#ccvccmrun]] hook - any functions attached to the hook will run right after CCVCCM fully initializes.
 
-## API Setup Methods
+All methods in this class are static.
+
+## Definition Methods
 *Please avoid calling CCVCCM methods in this category outside of the [[CCVCCMRun|CCVCCM#ccvccmrun]] hook, unless you know what you are doing.*
 
 ### CCVCCM:SetAddon
@@ -96,3 +96,64 @@ Adds a AddonVar control panel to CCVCCM and creates an AddonVar.
 Adds a AddonCommand control panel to CCVCCM and creates an AddonCommand.
 
 `options` defines the properties of the control panel and the generated AddonCommand - see [[Structs - CCVCCMAddonCommandOptions|CCVCCM#ccvccmaddoncommandoptions]].
+
+## Manipulation Methods
+
+### CCVCCM:Pointer
+`CCVCCMPointer CCVCCM:Pointer(string fullName)`
+
+Returns a CCVCCMPointer bound to a variable or command. Note that the constructor of the CCVCCMPointer class is private.
+
+`fullName` should be the fully prefixed name of a variable / command, such as `addonname_categoryname_subcategoryname_variablename`.
+
+### CCVCCM:GetVarValue
+`any CCVCCM:GetVarValue(string fullName, Player ply = NULL)`
+
+Returns the value of a variable. The type of the returned value is dictated by the `type` field for [[Structs - CCVCCMConVarOptions|CCVCCM#ccvccmconvaroptions]] or the `typeInfo` field for [[Structs - CCVCCMAddonVarOptions|CCVCCM#ccvccmaddonvaroptions]].
+
+In the server realm, you can pass in the `ply` variable to access the value of `userInfo` ConVars / AddonVars.
+
+### CCVCCM:SetVarValue
+`CCVCCM:SetVarValue(string fullName, any value)`
+
+Sets the value of a variable. The required type of the value is dictated by the `type` field for [[Structs - CCVCCMConVarOptions|CCVCCM#ccvccmconvaroptions]] or the `typeInfo` field for [[Structs - CCVCCMAddonVarOptions|CCVCCM#ccvccmaddonvaroptions]].
+
+### CCVCCM:RevertVarValue
+`CCVCCM:RevertVarValue(string fullName)`
+
+Reverts the value of a variable to its default value.
+
+### CCVCCM:RevertByAddonAndCategory
+`CCVCCM:RevertByAddonAndCategory(string addonName, vararg categoryNames)`
+
+Reverts the value of a set of variables by addon and optionally categories and subcategories.
+
+### CCVCCM:RunCommand
+`CCVCCM:RunCommand(string fullName, Player ply = nil, any value = nil)
+
+Runs either a ConCommand or AddonCommand, as if `ply` invoked it. The required type of the value is dictated by the `type` field for [[Structs - CCVCCMConVarOptions|CCVCCM#ccvccmconvaroptions]] or the `typeInfo` field for [[Structs - CCVCCMAddonVarOptions|CCVCCM#ccvccmaddonvaroptions]].
+
+# The `CCVCCMPointer` Class
+An instance of this class is created from the `CCVCCM:Add*` methods above, and from `CCVCCM:Pointer`. CCVCCMPointers hold the full name of a variable / command that can be accessed later, even if the bound variable / command has not been initialized yet. No errors will be raised as long as none of this class's methods are called without first initializing the bound variable / command.
+
+Note that the constructor of this class is private.
+
+## CCVCCMPointer:Get
+`CCVCCMPointer:Get(Player ply = NULL)`
+
+Gets the value of the bound variable. The `ply` argument here has the same meaning as the `ply` argument for [[CCVCCM:GetVarValue|CCVCCM#ccvccmgetvarvalue]].
+
+## CCVCCMPointer:Set
+`CCVCCMPointer:Set(any value)`
+
+Sets the value of the bound variable. The required type of the value is dictated by the `type` field for [[Structs - CCVCCMConVarOptions|CCVCCM#ccvccmconvaroptions]] or the `typeInfo` field for [[Structs - CCVCCMAddonVarOptions|CCVCCM#ccvccmaddonvaroptions]].
+
+## CCVCCMPointer:Revert
+`CCVCCMPointer:Revert()`
+
+Reverts the value of the bound variable.
+
+## CCVCCMPointer:Run
+`CCVCCMPointer:Run(any value, Player ply = NULL)`
+
+Runs either a ConCommand or AddonCommand, as if `ply` invoked it. The required type of the value is dictated by the `type` field for [[Structs - CCVCCMConVarOptions|CCVCCM#ccvccmconvaroptions]] or the `typeInfo` field for [[Structs - CCVCCMAddonVarOptions|CCVCCM#ccvccmaddonvaroptions]].
