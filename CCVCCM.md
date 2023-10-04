@@ -20,13 +20,22 @@ This Lua table is instantiated during Lua initialization. It will not exist unti
 
 This hook is run during Initialize and whenever CCVCCM is reloaded; it may be called multiple times. All CCVCCM methods that set up categories, variables or commands should be run in this hook.
 
-Example:
+Examples:
 ```lua
+-- in Lua:
 hook.Add("CCVCCMRun", "uniqueIdentifier", function()
   CCVCCM:SetAddon("my_addon", "My Custom Addon")
   CCVCCM:PushCategory("sv", "Server", true)
   -- other setup methods...
 end)
+```
+
+```moon
+-- in MoonScript:
+hook.Add 'CCVCCMRun', 'uniqueIdentifier', ->
+  CCVCCM\SetAddon 'my_addon', 'My Custom Addon'
+  CCVCCM\PushCategory 'sv', 'Server', true
+  -- other setup methods...
 ```
 
 # API Methods
