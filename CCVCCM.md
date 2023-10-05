@@ -195,7 +195,7 @@ This specifies the maximum value of the ConVar. **Required if `type = "int"` or 
 If `type = "int"` or `type = "float"`, this specifies the distance between ConVar values.
 
 ### `logarithmic: bool = false`
-If true, the added number slider will behave logarithmically between the `min` and `max` values. This is only applied when `type = "int"` or `type = "float"`, and both `min` and `max` are above 0.
+If true, the added number slider will behave logarithmically between the `min` and `max` values. This is only applied when `type = "int"` or `type = "float"`, and `min` * `max` is above 0.
 
 ### `clamp: bool = false`
 Normally `min` and `max` are only enforced in the CCVCCM window. If `type = "int"` or `type = "float"` and this is true, the ConVar's values will be forcibly clamped between `min` and `max`.
@@ -264,7 +264,7 @@ This specifies the maximum value of the ConCommand. **Required if `type = "int"`
 If `type = "int"` or `type = "float"`, this specifies the distance between ConCommand values.
 
 ### `logarithmic: bool = false`
-If true, the added number slider will behave logarithmically between the `min` and `max` values. This is only applied when `type = "int"` or `type = "float"`, and both `min` and `max` are above 0.
+If true, the added number slider will behave logarithmically between the `min` and `max` values. This is only applied when `type = "int"` or `type = "float"`, and `min` * `max` is above 0.
 
 ### `fullName: string = fullName`
 Providing this will override the full name of the ConCommand. This will not affect the `CCVCCM:RevertByAddonAndCategory` method.
@@ -302,7 +302,7 @@ Determines the realm of the added AddonVar. One of "client", "shared" or "server
 Sets the default value of the AddonVar. **Required.**
 
 ### `typeInfo: table`
-See [[Structs - CCVCCMAddonCommandOptionsTypeInfo|CCVCCM#ccvccmaddoncommandoptionstypeinfo]]. **Required.**
+See [[Structs - CCVCCMAddonTypeInfo|CCVCCM#ccvccmaddontypeinfo]]. **Required.**
 
 ### `name: string = fullName`
 Sets the display name of the AddonVar in CCVCCM's window. By default the full internal name of the AddonVar is displayed.
@@ -343,7 +343,13 @@ Determines the realm of the added AddonCommand. One of "client", "shared" or "se
 *Note that even if `realm = "server"`, you must call this method on the client too, or else it will not show up in CCVCCM's window!*
 
 ### `typeInfo: table = {}`
-See [[Structs - CCVCCMAddonCommandOptionsTypeInfo|CCVCCM#ccvccmaddoncommandoptionstypeinfo]].
+See [[Structs - CCVCCMAddonTypeInfo|CCVCCM#ccvccmaddontypeinfo]].
+
+### `func: function = nil`
+The function to run when the AddonCommand is invoked. **Required.** Passed arguments:
+- `Player ply`: the player that invoked the AddonCommand. Can be nil when `realm = "server"`.
+- `any value`: the value passed to the AddonCommand.
+- `string fullName`: the full internal name of the AddonCommand.
 
 ### `name: string = fullName`
 Sets the display name of the AddonCommand in CCVCCM's window. By default the full internal name of the AddonCommand is displayed.
@@ -354,13 +360,37 @@ Sets the help text of the AddonCommand. This is done by adding a text panel with
 ### `fullName: string = fullName`
 Providing this will override the full name of the AddonVar. This will not affect the `CCVCCM:RevertByAddonAndCategory` method.
 
-### `func: function = nil`
-The function to run when the AddonCommand is invoked. **Required.** Passed arguments:
-- `Player ply`: the player that invoked the AddonCommand. Can be nil when `realm = "server"`.
-- `any value`: the value passed to the AddonCommand.
-- `string fullName`: the full internal name of the AddonCommand.
-
 ### `flags: string = ""`
 *This is an advanced field.* If provided, this should be a list of space separated values. Valid values are:
 - cheat: Causes the AddonCommand to only be invokable when cheats are enabled. Note that the `CCVCCM:RunCommand` method is unaffected.
 - sp: Causes the AddonCommand to only be invokable in singleplayer. Note that the `CCVCCM:RunCommand` method is unaffected.
+
+## CCVCCMAddonTypeInfo
+This Lua table is used for defining the type structure for AddonVars and AddonCommands.
+
+### `name: string = nil`
+This determines the button text, or type help text in List Input UIs.
+
+### `help: string = nil`
+If `type = nil`, this will show up as the header text for this list of types.
+
+### `type: string = nil`
+Determines the element type. One of "bool", "keybind", "number", "string" or nil.
+
+### `choices: table = nil`
+If not `type = nil` and this is specified, CCVCCM will show a list of choices for this element. The table must contain only tables containing exactly two elements - the string display name of the choice, and the actual value of the choice. Example: `{{"Display Name 1", 1}, {"Display Name 2", 2}}`
+
+### `min: number`
+This specifies the minimum value of the ConCommand. **Required if `type = "number"`.**
+
+### `max: number`
+This specifies the maximum value of the ConCommand. **Required if `type = "number"`.**
+
+### `interval: number = 0.01`
+If `type = "number"`, this specifies the distance between ConCommand values.
+
+### `logarithmic: bool = false`
+If true, the added number slider will behave logarithmically between the `min` and `max` values. This is only applied when `type = "number"`, and `min` * `max` is above 0.
+
+### `[number]: table = nil`
+Nested CCVCCMAddonTypeInfo structures can be supplied when `type = nil`, which causes this to be interpreted as a list of types. Note that due to technical limitations, `type = "keybind"` does not work within nested CCVCCMAddonTypeInfo structures.
