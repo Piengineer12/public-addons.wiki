@@ -231,7 +231,6 @@ If true, the generated ConVar is marked with [FCVAR_NOTIFY](https://wiki.facepun
 - demo: Adds the [FCVAR_DEMO](https://wiki.facepunch.com/gmod/Enums/FCVAR#FCVAR_DEMO) flag.
 - nodemo: Adds the [FCVAR_DONTRECORD](https://wiki.facepunch.com/gmod/Enums/FCVAR#FCVAR_DONTRECORD) flag.
 
-
 ## CCVCCMConCommandOptions
 This is a Lua table passed to `CCVCCM:AddConCommand` describing the options of a ConCommand.
 
@@ -246,7 +245,7 @@ Sets the display name of the ConCommand in CCVCCM's window. By default the full 
 ### `help: string = nil`
 Sets the help text of the ConCommand. This is done by adding a text panel with the help text just below the ConCommand control panel.
 
-### `type: string = "string"`
+### `type: string = "none"`
 This determines what type of arguments you can pass into the ConCommand control panel. One of "none", "bool", "keybind", "int", "float" or "string". *The "none" type is only valid for commands.*
 
 ### `choices: table = nil`
@@ -273,6 +272,12 @@ Providing this will override the full name of the ConCommand. This will not affe
 ### `generate: bool = false`
 If true, a ConCommand will also be generated based on the options specified in this table.
 
+### `func: function`
+The function to run when the generated ConCommand is invoked. **Required if `generate = true`.**
+
+### `autoComplete: function = nil`
+The function to run for auto-completing the ConCommand. See [Console Command Auto-completion](https://wiki.facepunch.com/gmod/Console_Command_Auto-completion).
+
 ### `hide: string = ""`
 *This is an advanced field.* If provided, this should be a list of space separated values. Valid values are:
 - console: Adds the [FCVAR_UNREGISTERED](https://wiki.facepunch.com/gmod/Enums/FCVAR#FCVAR_UNREGISTERED) flag.
@@ -284,3 +289,78 @@ If true, a ConCommand will also be generated based on the options specified in t
 - sp: Adds the [FCVAR_SPONLY](https://wiki.facepunch.com/gmod/Enums/FCVAR#FCVAR_SPONLY) flag.
 - demo: Adds the [FCVAR_DEMO](https://wiki.facepunch.com/gmod/Enums/FCVAR#FCVAR_DEMO) flag.
 - nodemo: Adds the [FCVAR_DONTRECORD](https://wiki.facepunch.com/gmod/Enums/FCVAR#FCVAR_DONTRECORD) flag.
+
+## CCVCCMAddonVarOptions
+This is a Lua table passed to `CCVCCM:AddAddonVar` describing the options of an AddonVar.
+
+### `realm: string = "server"`
+Determines the realm of the added AddonVar. One of "client", "shared" or "server". "shared" causes the server's AddonVar value to be replicated to all clients.
+
+*Note that even if `realm = "server"`, you must call this method on the client too, or else it will not show up in CCVCCM's window!*
+
+### `default: any`
+Sets the default value of the AddonVar. **Required.**
+
+### `typeInfo: table`
+See [[Structs - CCVCCMAddonCommandOptionsTypeInfo|CCVCCM#ccvccmaddoncommandoptionstypeinfo]]. **Required.**
+
+### `name: string = fullName`
+Sets the display name of the AddonVar in CCVCCM's window. By default the full internal name of the AddonVar is displayed.
+
+### `help: string = nil`
+Sets the help text of the AddonVar. This is done by adding a text panel with the help text just below the AddonVar control panel.
+
+### `manual: bool = false`
+If true, a button will appear at the bottom of the AddonVar control panel to actually apply the changes. Otherwise, changes are applied automatically.
+
+### `fullName: string = fullName`
+Providing this will override the full name of the AddonVar. This will not affect the `CCVCCM:RevertByAddonAndCategory` method.
+
+### `userInfo: bool = false`
+If `realm = "client"` and this is true, the AddonVar's value on the client will be accessible by the server.
+
+### `notify: bool = false`
+If true, the AddonVar will notify all clients when its value is changed.
+
+### `func: function = nil`
+The function to run when the AddonVar's value is changed. Passed arguments:
+- `any value`: the new value of the AddonVar.
+- `string fullName`: the full internal name of the AddonVar.
+- `Player ply`: the player that changed the AddonVar. Only valid serverside when `userInfo = true`.
+
+### `flags: string = ""`
+*This is an advanced field.* If provided, this should be a list of space separated values. Valid values are:
+- cheat: Causes the AddonVar to only be modifiable when cheats are enabled. Note that the `CCVCCM:SetVarValue` method is unaffected.
+- nosave: Causes the AddonVar to revert to its default value when a new map is loaded.
+- sp: Causes the AddonVar to only be modifiable in singleplayer. Note that the `CCVCCM:SetVarValue` method is unaffected.
+
+## CCVCCMAddonCommandOptions
+This is a Lua table passed to `CCVCCM:AddAddonCommand` describing the options of an AddonCommand.
+
+### `realm: string = "server"`
+Determines the realm of the added AddonCommand. One of "client", "shared" or "server". "shared" causes the AddonCommand to be implemented both on the server and on the client.
+
+*Note that even if `realm = "server"`, you must call this method on the client too, or else it will not show up in CCVCCM's window!*
+
+### `typeInfo: table = {}`
+See [[Structs - CCVCCMAddonCommandOptionsTypeInfo|CCVCCM#ccvccmaddoncommandoptionstypeinfo]].
+
+### `name: string = fullName`
+Sets the display name of the AddonCommand in CCVCCM's window. By default the full internal name of the AddonCommand is displayed.
+
+### `help: string = nil`
+Sets the help text of the AddonCommand. This is done by adding a text panel with the help text just below the AddonCommand control panel.
+
+### `fullName: string = fullName`
+Providing this will override the full name of the AddonVar. This will not affect the `CCVCCM:RevertByAddonAndCategory` method.
+
+### `func: function = nil`
+The function to run when the AddonCommand is invoked. **Required.** Passed arguments:
+- `Player ply`: the player that invoked the AddonCommand. Can be nil when `realm = "server"`.
+- `any value`: the value passed to the AddonCommand.
+- `string fullName`: the full internal name of the AddonCommand.
+
+### `flags: string = ""`
+*This is an advanced field.* If provided, this should be a list of space separated values. Valid values are:
+- cheat: Causes the AddonCommand to only be invokable when cheats are enabled. Note that the `CCVCCM:RunCommand` method is unaffected.
+- sp: Causes the AddonCommand to only be invokable in singleplayer. Note that the `CCVCCM:RunCommand` method is unaffected.
