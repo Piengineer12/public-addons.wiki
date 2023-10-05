@@ -134,7 +134,7 @@ Reverts the value of a set of variables by addon and optionally categories and s
 Runs either a ConCommand or AddonCommand, as if `ply` invoked it. The required type of the value is dictated by the `type` field for [[Structs - CCVCCMConVarOptions|CCVCCM#ccvccmconvaroptions]] or the `typeInfo` field for [[Structs - CCVCCMAddonVarOptions|CCVCCM#ccvccmaddonvaroptions]].
 
 # The `CCVCCMPointer` Class
-An instance of this class is created from the `CCVCCM:Add*` methods above, and from `CCVCCM:Pointer`. CCVCCMPointers hold the full name of a variable / command that can be accessed later, even if the bound variable / command has not been initialized yet. No errors will be raised as long as none of this class's methods are called without first initializing the bound variable / command.
+An instance of this class is created from the `CCVCCM:Add*` methods above, and from [[CCVCCM:Pointer|CCVCCM#ccvccmpointer]]. CCVCCMPointers hold the full name of a variable / command that can be accessed later, even if the bound variable / command has not been initialized yet. No errors will be raised as long as none of this class's methods are called without first initializing the bound variable / command.
 
 Note that the constructor of this class is private.
 
@@ -160,7 +160,7 @@ Runs the bound command as if `ply` invoked it. The required type of the value is
 
 # Structs
 ## CCVCCMConVarOptions
-This is a Lua table passed to `CCVCCM:AddConVar` describing the options of a ConVar.
+This is a Lua table passed to [[CCVCCM:AddConVar|CCVCCM#ccvccmaddconvar]] describing the options of a ConVar.
 
 ### `realm: string = "server"`
 Determines the realm of the added ConVar. One of "client", "shared" or "server". "shared" marks the ConVar with [FCVAR_REPLICATED](https://wiki.facepunch.com/gmod/Enums/FCVAR#FCVAR_REPLICATED).
@@ -232,7 +232,7 @@ If true, the generated ConVar is marked with [FCVAR_NOTIFY](https://wiki.facepun
 - nodemo: Adds the [FCVAR_DONTRECORD](https://wiki.facepunch.com/gmod/Enums/FCVAR#FCVAR_DONTRECORD) flag.
 
 ## CCVCCMConCommandOptions
-This is a Lua table passed to `CCVCCM:AddConCommand` describing the options of a ConCommand.
+This is a Lua table passed to [[CCVCCM:AddConCommand|CCVCCM#ccvccmaddconcommand]] describing the options of a ConCommand.
 
 ### `realm: string = "server"`
 Determines the realm of the added ConCommand. One of "client", "shared" or "server". "shared" causes the ConCommand to be implemented both on the server and on the client.
@@ -291,7 +291,7 @@ The function to run for auto-completing the ConCommand. See [Console Command Aut
 - nodemo: Adds the [FCVAR_DONTRECORD](https://wiki.facepunch.com/gmod/Enums/FCVAR#FCVAR_DONTRECORD) flag.
 
 ## CCVCCMAddonVarOptions
-This is a Lua table passed to `CCVCCM:AddAddonVar` describing the options of an AddonVar.
+This is a Lua table passed to [[CCVCCM:AddAddonVar|CCVCCM#ccvccmaddaddonvar]] describing the options of an AddonVar.
 
 ### `realm: string = "server"`
 Determines the realm of the added AddonVar. One of "client", "shared" or "server". "shared" causes the server's AddonVar value to be replicated to all clients.
@@ -335,7 +335,7 @@ The function to run when the AddonVar's value is changed. Passed arguments:
 - sp: Causes the AddonVar to only be modifiable in singleplayer. Note that the `CCVCCM:SetVarValue` method is unaffected.
 
 ## CCVCCMAddonCommandOptions
-This is a Lua table passed to `CCVCCM:AddAddonCommand` describing the options of an AddonCommand.
+This is a Lua table passed to [[CCVCCM:AddAddonCommand|CCVCCM#ccvccmaddaddoncommand]] describing the options of an AddonCommand.
 
 ### `realm: string = "server"`
 Determines the realm of the added AddonCommand. One of "client", "shared" or "server". "shared" causes the AddonCommand to be implemented both on the server and on the client.
