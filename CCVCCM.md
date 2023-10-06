@@ -34,7 +34,7 @@ hook.Add 'CCVCCMRun', 'uniqueIdentifier', ->
 ```
 
 # The `CCVCCM` Class
-This Lua table is instantiated during Lua initialization. It will not exist until `autorun/ccvccm_load.lua` is called. If you want to call any CCVCCM functions, consider doing that inside of the specially made [[CCVCCMRun|CCVCCM#ccvccmrun]] hook - any functions attached to the hook will run right after CCVCCM fully initializes.
+This Lua table is instantiated during Lua initialization. It will not exist until `autorun/ccvccm_load.lua` is called. Consider calling any CCVCCM functions inside of the specially made [[CCVCCMRun|CCVCCM#ccvccmrun]] hook - any functions attached to the hook will run right after CCVCCM fully initializes.
 
 All methods in this class are static.
 
@@ -53,7 +53,7 @@ It is safe to call this function multiple times with the same internal name - CC
 
 After calling this method, all variables / commands inserted after this will be part of a category. The internal names of variables / commands will be prefixed with `internalName_`, after the addon prefix.
 
-You can nest categories within categories - this will cause those variables / commands to be prefixed with `addonname_`, then `categoryname_`, then `subcategoryname_` and so on.
+Categories can be nested within categories - this will cause those variables / commands to be prefixed with `addonname_`, then `categoryname_`, then `subcategoryname_` and so on.
 
 ### CCVCCM:PopCategory
 `CCVCCM:PopCategory(number pops = 1)`
@@ -109,7 +109,7 @@ Returns a CCVCCMPointer bound to a variable or command. Note that the constructo
 
 Returns the value of a variable. The type of the returned value is dictated by the `type` field for [[Structs - CCVCCMConVarOptions|CCVCCM#ccvccmconvaroptions]] or the `typeInfo` field for [[Structs - CCVCCMAddonVarOptions|CCVCCM#ccvccmaddonvaroptions]].
 
-In the server realm, you can pass in the `ply` variable to access the value of `userInfo` ConVars / AddonVars.
+In the server realm, the `ply` variable can be used to access the value of `userInfo` ConVars / AddonVars on clients.
 
 ### CCVCCM:SetVarValue
 `CCVCCM:SetVarValue(string fullName, any value)`
@@ -244,7 +244,7 @@ Sets the display name of the ConCommand in CCVCCM's window. By default the full 
 Sets the help text of the ConCommand. This is done by adding a text panel with the help text just below the ConCommand control panel.
 
 ### `type: string = "none"`
-This determines what type of arguments you can pass into the ConCommand control panel. One of "none", "bool", "keybind", "int", "float" or "string". *The "none" type is only valid for commands.*
+This determines what type of arguments can be entered in the ConCommand control panel. One of "none", "bool", "keybind", "int", "float" or "string". *The "none" type is only valid for commands.*
 
 ### `choices: table = nil`
 If specified, CCVCCM will show a list of choices for this ConCommand. The table must contain only tables containing exactly two elements - the string display name of the choice, and the actual value of the choice. Example: `{{"Display Name 1", 1}, {"Display Name 2", 2}}`
