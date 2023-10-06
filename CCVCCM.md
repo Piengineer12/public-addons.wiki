@@ -1,5 +1,3 @@
-**This wiki isn't finished yet, but I'm trying my best!**
-
 [CCVCCM](https://github.com/Piengineer12/public-addons/tree/ccvccm/ccvccm) is an addon made to ease the creation of user configuration panels.
 
 CCVCCM adds a window that can be invoked with the `ccvccm_open` ConCommand. Users are able to add tabs, categories, text and ConVar controls of nearly every type within user-created root tabs inside the window, as well as save and load the layouts of their user-created root tabs. This lessens the need to trawl through the spawnmenu's menus just to change the value of a single option.
