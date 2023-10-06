@@ -343,7 +343,7 @@ Determines the realm of the added AddonCommand. One of "client", "shared" or "se
 ### `typeInfo: table = {}`
 See [[Structs - CCVCCMAddonTypeInfo|CCVCCM#ccvccmaddontypeinfo]].
 
-### `func: function = nil`
+### `func: function`
 The function to run when the AddonCommand is invoked. **Required.** Passed arguments:
 - `Player ply`: the player that invoked the AddonCommand. Can be nil when `realm = "server"`.
 - `any value`: the value passed to the AddonCommand.
