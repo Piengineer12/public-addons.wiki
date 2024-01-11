@@ -329,6 +329,7 @@ The function to run when the AddonVar's value is changed. Passed arguments:
 ### `flags: string = ""`
 *This is an advanced field.* If provided, this should be a list of space separated values. Valid values are:
 - cheat: Causes the AddonVar to only be modifiable when cheats are enabled. Note that the `CCVCCM:SetVarValue` method is unaffected.
+- noinitfunc: Prevents the AddonVar's `func` function from being called when its saved value is loaded during startup.
 - nosave: Causes the AddonVar to revert to its default value when a new map is loaded.
 - sp: Causes the AddonVar to only be modifiable in singleplayer. Note that the `CCVCCM:SetVarValue` method is unaffected.
 
