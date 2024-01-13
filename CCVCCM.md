@@ -21,16 +21,57 @@ Examples:
 hook.Add("CCVCCMRun", "uniqueIdentifier", function()
   CCVCCM:SetAddon("my_addon", "My Custom Addon")
   CCVCCM:PushCategory("sv", "Server", true)
-  -- other setup methods...
+  CCVCCM:AddConVar("option_string", {
+    realm = "server",
+    default = "",
+    name = "ConVar String Option",
+    help = "This is a ConVar that can be set by the user though CCVCCM.",
+    type = "string"
+  })
+  CCVCCM:AddAddonVar("option_number", {
+    realm = "client",
+    default = 100,
+    typeInfo = {
+      type = "number",
+      min = 1,
+      max = 100,
+      interval = 1,
+      logarithmic = true
+    },
+    name = "ConVar Numeric Option",
+    help = "This is an AddonVar that can be set by the user though CCVCCM."
+  })
+  -- other definition methods...
 end)
 ```
 
 ```moon
 -- in MoonScript:
 hook.Add 'CCVCCMRun', 'uniqueIdentifier', ->
-  CCVCCM\SetAddon 'my_addon', 'My Custom Addon'
-  CCVCCM\PushCategory 'sv', 'Server', true
-  -- other setup methods...
+  with CCVCCM
+    \SetAddon 'my_addon', 'My Custom Addon'
+    \PushCategory 'sv', 'Server', true
+    \AddConVar 'option_string', {
+      realm: 'server'
+      default: ''
+      name: 'ConVar String Option'
+      help: 'This is a ConVar that can be set by admins though CCVCCM.'
+      type: 'string'
+    }
+    \AddAddonVar 'option_number', {
+      realm: 'client'
+      default: 100
+      typeInfo: {
+        type: 'number'
+        min: 1
+        max: 100
+        interval: 1
+        logarithmic: true
+      },
+      name: 'ConVar Numeric Option'
+      help: 'This is an AddonVar that can be set by the user though CCVCCM.'
+    }
+    -- other definition methods...
 ```
 
 # The `CCVCCM` Class
@@ -39,7 +80,7 @@ This Lua table is instantiated during Lua initialization. It will not exist unti
 All methods in this class are static.
 
 ## Definition Methods
-*Please avoid calling CCVCCM methods in this category outside of the [[CCVCCMRun|CCVCCM#ccvccmrun]] hook, unless you know what you are doing.*
+*Avoid calling CCVCCM methods in this category outside of the [[CCVCCMRun|CCVCCM#ccvccmrun]] hook, unless you know what you are doing.*
 
 ### CCVCCM:SetAddon
 `CCVCCM:SetAddon(string internalName, string displayName = internalName, string icon = nil)`
@@ -158,7 +199,7 @@ Runs the bound command as if `ply` invoked it. The required type of the value is
 
 # Structs
 ## CCVCCMConVarOptions
-This is a Lua table passed to [[CCVCCM:AddConVar|CCVCCM#ccvccmaddconvar]] describing the options of a ConVar.
+This is a Lua table passed to [[CCVCCM:AddConVar|CCVCCM#ccvccmaddconvar]] describing the options of a ConVar. **Only `default` and sometimes `min` and `max` keys are required, all other keys are optional.**
 
 ### `realm: string = "server"`
 Determines the realm of the added ConVar. One of "client", "shared" or "server". "shared" marks the ConVar with [FCVAR_REPLICATED](https://wiki.facepunch.com/gmod/Enums/FCVAR#FCVAR_REPLICATED).
@@ -230,7 +271,7 @@ If true, the generated ConVar is marked with [FCVAR_NOTIFY](https://wiki.facepun
 - nodemo: Adds the [FCVAR_DONTRECORD](https://wiki.facepunch.com/gmod/Enums/FCVAR#FCVAR_DONTRECORD) flag.
 
 ## CCVCCMConCommandOptions
-This is a Lua table passed to [[CCVCCM:AddConCommand|CCVCCM#ccvccmaddconcommand]] describing the options of a ConCommand.
+This is a Lua table passed to [[CCVCCM:AddConCommand|CCVCCM#ccvccmaddconcommand]] describing the options of a ConCommand. **Only sometimes `min`, `max` and `func` keys are required, all keys are otherwise optional.**
 
 ### `realm: string = "server"`
 Determines the realm of the added ConCommand. One of "client", "shared" or "server". "shared" causes the ConCommand to be implemented both on the server and on the client.
@@ -289,7 +330,7 @@ The function to run for auto-completing the ConCommand. See [Console Command Aut
 - nodemo: Adds the [FCVAR_DONTRECORD](https://wiki.facepunch.com/gmod/Enums/FCVAR#FCVAR_DONTRECORD) flag.
 
 ## CCVCCMAddonVarOptions
-This is a Lua table passed to [[CCVCCM:AddAddonVar|CCVCCM#ccvccmaddaddonvar]] describing the options of an AddonVar.
+This is a Lua table passed to [[CCVCCM:AddAddonVar|CCVCCM#ccvccmaddaddonvar]] describing the options of an AddonVar. **Only `default` and `typeInfo` keys are required, all other keys are optional.**
 
 ### `realm: string = "server"`
 Determines the realm of the added AddonVar. One of "client", "shared" or "server". "shared" causes the server's AddonVar value to be replicated to all clients.
@@ -334,7 +375,7 @@ The function to run when the AddonVar's value is changed. Passed arguments:
 - sp: Causes the AddonVar to only be modifiable in singleplayer. Note that the `CCVCCM:SetVarValue` method is unaffected.
 
 ## CCVCCMAddonCommandOptions
-This is a Lua table passed to [[CCVCCM:AddAddonCommand|CCVCCM#ccvccmaddaddoncommand]] describing the options of an AddonCommand.
+This is a Lua table passed to [[CCVCCM:AddAddonCommand|CCVCCM#ccvccmaddaddoncommand]] describing the options of an AddonCommand. **Only the `func` key is required, all other keys are optional.**
 
 ### `realm: string = "server"`
 Determines the realm of the added AddonCommand. One of "client", "shared" or "server". "shared" causes the AddonCommand to be implemented both on the server and on the client.
@@ -365,7 +406,7 @@ Providing this will override the full name of the AddonVar. This will not affect
 - sp: Causes the AddonCommand to only be invokable in singleplayer. Note that the `CCVCCM:RunCommand` method is unaffected.
 
 ## CCVCCMAddonTypeInfo
-This Lua table is used for defining the type structure for AddonVars and AddonCommands.
+This Lua table is used for defining the type structure for AddonVars and AddonCommands. **Only sometimes `min` and `max` keys are required, all keys are otherwise optional.**
 
 ### `name: string = nil`
 This determines the button text, or type help text in List Input UIs.
